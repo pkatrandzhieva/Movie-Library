@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Movie_Library.AddPage"
+             BackgroundColor="#2B1D16">
+    
+    <ScrollView>
+        <VerticalStackLayout
+        Padding="30,30"
+        Spacing="25">
+
+            <Label
+                x:Name="Title"
+                FontSize="40"
+                TextColor="#D9B88C"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+            <Border Stroke="#B96F36" 
+                    StrokeThickness="10"
+                    StrokeShape="RoundRectangle"
+                    HorizontalOptions="Center">
+
+                <Image
+                x:Name="Poster"
+                HeightRequest="300"
+                Aspect="AspectFit"/>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*">
+                <Label
+                x:Name="ReleaseDate"
+                FontSize="16"
+                TextColor="#D9B88C"
+                Grid.Column="0"
+                HorizontalOptions="Start"/>
+
+                <Label
+                x:Name="Rating"
+                FontSize="16"
+                TextColor="#D9B88C"
+                Grid.Column="1"
+                HorizontalOptions="End"/>
+            </Grid>
+
+            <Label
+                x:Name="Desc"
+                TextColor="#D9B88C"
+                FontSize="18"/>
+
+            <Grid ColumnDefinitions="*,*"
+              ColumnSpacing="10">
+                <Button
+                x:Name="HomeBtn"
+                Text="Go back" 
+                Clicked="OnHomeClicked"
+                Padding="20,15"
+                BackgroundColor="#B96F36"
+                TextColor="#FFFFFF"
+                Grid.Column="0"
+                HorizontalOptions="Start"/>
+
+                <Button
+                x:Name="NewRecommendBtn"
+                Text="Give me a new recommendation!" 
+                Clicked="OnNewRecommendClicked"
+                Padding="20,15"
+                LineBreakMode="WordWrap"
+                BackgroundColor="#B96F36"
+                TextColor="#FFFFFF"
+                Grid.Column="1"
+                HorizontalOptions="End"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

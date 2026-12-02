@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Movie_Library.MainPage">
+    
+    <ContentPage.Background>
+        <LinearGradientBrush EndPoint="0,1">
+            <GradientStop Color="#D9B88C" Offset="1.0"/>
+            <GradientStop Color="#FFFFFF" Offset="0.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+    
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,30"
+            Spacing="25">
+
+            <Label
+                Text="Movie Library"
+                FontSize="40"
+                TextColor="#4B3D2A"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"/>
+
+            <Label
+                Text="Get a random movie recommendation &#10; based on your chosen movie genre!"
+                FontSize="18"
+                TextColor="#4B3D2A"
+                HorizontalOptions="Center"/>
+
+            <Picker
+                x:Name="GenresMenu"
+                Title="Select a genre..."
+                BackgroundColor="#FFFFFF"
+                TextColor="#4B3D2A"
+                TitleColor="#4B3D2A"
+                HorizontalOptions="Center">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Action</x:String>
+                        <x:String>Comedy</x:String>
+                        <x:String>Drama</x:String>
+                        <x:String>Horror</x:String>
+                        <x:String>Romance</x:String>
+                        <x:String>Sci-Fi</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Button
+                x:Name="RecommendBtn"
+                Text="Give me a random recommendation!" 
+                Clicked="OnRecommendClicked"
+                Padding="20,15"
+                LineBreakMode="WordWrap"
+                BackgroundColor="#7D5B3A"
+                HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
